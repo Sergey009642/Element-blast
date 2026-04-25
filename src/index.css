@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Element Blast - Design System
+   Dark cosmic theme with vibrant elemental colors
+   All colors MUST be HSL
+*/
+
+@layer base {
+  :root {
+    /* Core dark cosmic theme */
+    --background: 240 30% 6%;
+    --foreground: 220 20% 96%;
+
+    --card: 240 25% 10%;
+    --card-foreground: 220 20% 96%;
+
+    --popover: 240 25% 10%;
+    --popover-foreground: 220 20% 96%;
+
+    --primary: 280 90% 65%;
+    --primary-foreground: 240 30% 6%;
+
+    --secondary: 240 20% 16%;
+    --secondary-foreground: 220 20% 96%;
+
+    --muted: 240 20% 14%;
+    --muted-foreground: 220 15% 65%;
+
+    --accent: 280 70% 25%;
+    --accent-foreground: 220 20% 96%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 220 20% 96%;
+
+    --border: 240 20% 18%;
+    --input: 240 20% 18%;
+    --ring: 280 90% 65%;
+
+    --radius: 0.75rem;
+
+    /* Element colors */
+    --fire: 14 100% 60%;
+    --fire-glow: 30 100% 65%;
+    --water: 200 100% 55%;
+    --water-glow: 190 100% 70%;
+    --electric: 50 100% 60%;
+    --electric-glow: 55 100% 75%;
+    --nature: 130 70% 50%;
+    --nature-glow: 110 80% 65%;
+
+    /* Game board */
+    --board-bg: 240 30% 8%;
+    --cell-bg: 240 25% 12%;
+    --cell-border: 240 20% 18%;
+
+    /* Gradients */
+    --gradient-fire: linear-gradient(135deg, hsl(var(--fire)), hsl(var(--fire-glow)));
+    --gradient-water: linear-gradient(135deg, hsl(var(--water)), hsl(var(--water-glow)));
+    --gradient-electric: linear-gradient(135deg, hsl(var(--electric)), hsl(var(--electric-glow)));
+    --gradient-nature: linear-gradient(135deg, hsl(var(--nature)), hsl(var(--nature-glow)));
+    --gradient-cosmic: linear-gradient(135deg, hsl(280 90% 65%), hsl(220 90% 60%));
+    --gradient-bg: radial-gradient(ellipse at top, hsl(280 50% 15%) 0%, hsl(240 30% 6%) 60%);
+
+    /* Glows */
+    --glow-fire: 0 0 20px hsl(var(--fire) / 0.6), 0 0 40px hsl(var(--fire) / 0.3);
+    --glow-water: 0 0 20px hsl(var(--water) / 0.6), 0 0 40px hsl(var(--water) / 0.3);
+    --glow-electric: 0 0 20px hsl(var(--electric) / 0.7), 0 0 40px hsl(var(--electric) / 0.4);
+    --glow-nature: 0 0 20px hsl(var(--nature) / 0.6), 0 0 40px hsl(var(--nature) / 0.3);
+    --glow-primary: 0 0 30px hsl(var(--primary) / 0.5);
+
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    --sidebar-background: 240 25% 10%;
+    --sidebar-foreground: 220 20% 96%;
+    --sidebar-primary: 280 90% 65%;
+    --sidebar-primary-foreground: 240 30% 6%;
+    --sidebar-accent: 240 20% 16%;
+    --sidebar-accent-foreground: 220 20% 96%;
+    --sidebar-border: 240 20% 18%;
+    --sidebar-ring: 280 90% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply text-foreground;
+    background: var(--gradient-bg);
+    background-attachment: fixed;
+    min-height: 100vh;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .element-fire {
+    background: var(--gradient-fire);
+    box-shadow: var(--glow-fire);
+  }
+  .element-water {
+    background: var(--gradient-water);
+    box-shadow: var(--glow-water);
+  }
+  .element-electric {
+    background: var(--gradient-electric);
+    box-shadow: var(--glow-electric);
+  }
+  .element-nature {
+    background: var(--gradient-nature);
+    box-shadow: var(--glow-nature);
+  }
+
+  .text-gradient-cosmic {
+    background: var(--gradient-cosmic);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.85; transform: scale(1.05); }
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    75% { transform: translateX(4px); }
+  }
+
+  .animate-shake {
+    animation: shake 0.4s ease-in-out;
+  }
+}
